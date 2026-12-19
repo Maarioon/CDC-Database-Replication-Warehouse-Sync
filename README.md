@@ -1,5 +1,7 @@
 # CDC (Change Data Capture) Database Replication & Warehouse Sync
 
+> **New here? Start with the [step-by-step guide](docs/STEP-BY-STEP.md).** It walks through prerequisites, setup, building each component, deploying, verifying, troubleshooting and adapting the project to your own.
+
 Turn raw Debezium-style change logs into current-state tables and SCD Type 2 history, with schema evolution and out-of-order protection.
 
 ![Architecture](docs/architecture.svg)
@@ -32,9 +34,18 @@ Analytical teams need a continuously synced copy of transactional data without r
 
 ## Getting started
 
+Full detail, with Windows and macOS/Linux commands, expected output and troubleshooting, is in the [step-by-step guide](docs/STEP-BY-STEP.md). The short version:
+
+1. Install Git and Python 3.11+ (add Docker Desktop and Terraform if the guide's prerequisites list them).
+2. Clone and enter the repo: `git clone https://github.com/Maarioon/CDC-Database-Replication-Warehouse-Sync.git` then `cd` into it.
+3. Create and activate a virtual environment: `python -m venv .venv` then `.\.venv\Scripts\Activate.ps1` (Windows) or `source .venv/bin/activate` (macOS/Linux).
+4. Install and test:
+
 ```bash
 pip install -r requirements-dev.txt && python -m pytest
 ```
+
+5. Continue with *Build and understand it, step by step* in the guide to run the stack, deploy and adapt it.
 
 ## How to prove it works
 
@@ -42,11 +53,20 @@ pip install -r requirements-dev.txt && python -m pytest
 
 ## Layout
 
-```
-src dirs   cdc
-other       sql
-tests/      unit tests
-```
+Every tracked file and what it is for (the step-by-step guide explains each one in depth):
+
+| Path | What it is |
+|---|---|
+| `.github/workflows/ci.yml` | GitHub Actions pipeline (lint, test, validate on every push and pull request) |
+| `README.md` | Project overview |
+| `cdc/apply.py` | Apply Debezium-style change events to a current-state table keyed by primary key. |
+| `cdc/evolve.py` | Schema evolution rules for the target table. |
+| `cdc/scd2.py` | SCD Type 2 history from ordered change events. |
+| `conftest.py` | pytest configuration so tests can import the project from the repo root |
+| `docs/architecture.md` | Documentation |
+| `requirements-dev.txt` | Python dependencies |
+| `sql/merge.sql` | SQL script |
+| `tests/test_core.py` | Unit tests (4 test functions) |
 
 ## License
 
